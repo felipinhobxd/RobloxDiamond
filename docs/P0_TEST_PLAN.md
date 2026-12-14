@@ -47,7 +47,7 @@ não rodou o jogo e não acessou DataStore de produção.
 
 ## 4. Museu persistente
 
-- [ ] Concluir um run no lobby e chegar ao final no museu da oficina.
+- [ ] Entrar pelo lobby, concluir o run na oficina e chegar ao final no museu.
 - [ ] Confirmar que `MuseumStore.Save` gravou `DiamondMuseum_v1_Studio` e
       `DiamondMuseumTop_v1_Studio`.
 - [ ] Voltar ao lobby.

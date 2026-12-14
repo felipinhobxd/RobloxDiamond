@@ -18,8 +18,9 @@ git add places/Lobby.rbxlx places/Workshop.rbxlx
 git commit -m "chore: snapshot dos places do Studio"
 ```
 
-Os arquivos `.rbxlx` são binários e não passam por normalização de linha.
-Se ficarem muito grandes, podemos migrar para Git LFS depois.
+Os arquivos `.rbxlx` são XML grande e estão marcados como `-text` no
+`.gitattributes` para não sofrer normalização de linha. Se ficarem muito
+grandes, podemos migrar para Git LFS depois.
 
 ## Por que isso importa
 

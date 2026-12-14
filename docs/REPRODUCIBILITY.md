@@ -64,9 +64,9 @@ O workflow `.github/workflows/ci.yml` roda em cada push para `main`:
    installer e de `qa_runtime.luau` com `luau-compile --only-parse`;
 4. compila os scripts Python;
 5. valida os JSONs versionados;
-6. roda os testes de empacotamento em `tests/`.
+6. roda os testes automáticos em `tests/`.
 
-Ele não executa o jogo, não abre o Studio e não acessa DataStore.
+Ele não executa o jogo, não abre o Studio e não acessa DataStore real.
 
 Para repetir localmente, rode `python -m unittest discover -s tests -v`. O
 teste de runtime do `ProfileStore` usa a variável `LUAU_EXE` para localizar o
