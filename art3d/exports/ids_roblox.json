@@ -1,0 +1,704 @@
+{
+  "place": 77331888343664,
+  "meshParts": 412,
+  "distinctAssets": 379,
+  "models": {
+    "S03": {
+      "name": "Bobina de faíscas",
+      "parts": {
+        "S03_Body_Ink": "rbxassetid://87144060412581",
+        "S03_Body_Rubber": "rbxassetid://85195896395912",
+        "S03_Body_Slate": "rbxassetid://73594526409896",
+        "S03_Body_Steel": "rbxassetid://133584026436061",
+        "S03_Body_Copper": "rbxassetid://102868586518143",
+        "S03_Body_LightCyan": "rbxassetid://139308509418287",
+        "S03_Body_Petrol": "rbxassetid://96221814778810"
+      }
+    },
+    "P07": {
+      "name": "Arquivo refrigerado do porão",
+      "parts": {
+        "P07_Body_LightViolet": "rbxassetid://115942160416012",
+        "P07_Body_Indigo": "rbxassetid://127894078156293",
+        "P07_Body_Slate": "rbxassetid://78369544719862",
+        "P07_Body_Ink": "rbxassetid://112037083263170"
+      }
+    },
+    "M02": {
+      "name": "Amortecedor elétrico",
+      "parts": {
+        "M02_Body_Rubber": "rbxassetid://96582283688305",
+        "M02_Body_Copper": "rbxassetid://120657549385981",
+        "M02_Body_Ink": "rbxassetid://100005784871957",
+        "M02_Body_Petrol": "rbxassetid://109702969176297",
+        "M02_Body_LightCyan": "rbxassetid://71259337039769",
+        "M02_Body_Steel": "rbxassetid://101601115899477",
+        "M02_Body_Screen": "rbxassetid://83325378849661"
+      }
+    },
+    "P03": {
+      "name": "Pedestal de exposição",
+      "parts": {
+        "P03_Body_Petrol": "rbxassetid://77059969216369",
+        "P03_Body_Ivory": "rbxassetid://76242266075303",
+        "P03_Body_Copper": "rbxassetid://118299995577469",
+        "P03_Body_Ink": "rbxassetid://78303290466605"
+      }
+    },
+    "M26": {
+      "name": "Polidor de buracos negros",
+      "parts": {
+        "M26_Body_Rubber": "rbxassetid://85839548527238",
+        "M26_Body_Indigo": "rbxassetid://77156568638401",
+        "M26_Body_LightViolet": "rbxassetid://117436252201627",
+        "M26_Body_Ink": "rbxassetid://114771002411116",
+        "M26_Body_Copper": "rbxassetid://98470781836368",
+        "M26_Body_Slate": "rbxassetid://83515585214374",
+        "M26_Body_LightAmber": "rbxassetid://85551140702616",
+        "M26_Body_Steel": "rbxassetid://114850043574907",
+        "M26_Body_Screen": "rbxassetid://132576945450742"
+      }
+    },
+    "P06": {
+      "name": "Vaso facetado",
+      "parts": {
+        "P06_Body_Paper": "rbxassetid://101069056119009",
+        "P06_Body_StoneDark": "rbxassetid://111467802325506",
+        "P06_Body_LeafLight": "rbxassetid://93592838321828",
+        "P06_Body_Leaf": "rbxassetid://93592838321828",
+        "P06_Body_Olive": "rbxassetid://105613122945615",
+        "P06_Body_Brick": "rbxassetid://107010793751874"
+      }
+    },
+    "S02": {
+      "name": "Soprador turbo",
+      "parts": {
+        "S02_Body_Ink": "rbxassetid://75470056796101",
+        "S02_Body_Rubber": "rbxassetid://85195896395912",
+        "S02_Body_Copper": "rbxassetid://110976080511263",
+        "S02_Body_Steel": "rbxassetid://102562842508119",
+        "S02_Body_Petrol": "rbxassetid://84520973144472",
+        "S02_Fan_Ivory": "rbxassetid://125137665873594"
+      }
+    },
+    "M21": {
+      "name": "Ressonador sônico",
+      "parts": {
+        "M21_Body_LightCyan": "rbxassetid://93990369371941",
+        "M21_Body_Copper": "rbxassetid://102982002813858",
+        "M21_Body_Ink": "rbxassetid://135620873532659",
+        "M21_Body_Ivory": "rbxassetid://113871682901259",
+        "M21_Body_LightAmber": "rbxassetid://129998452020932",
+        "M21_Body_Rubber": "rbxassetid://104849460068949",
+        "M21_Body_Steel": "rbxassetid://71259573228920",
+        "M21_Body_Slate": "rbxassetid://134403896240276",
+        "M21_Body_Screen": "rbxassetid://138471856572880"
+      }
+    },
+    "C00": {
+      "name": "Brilho-Mática",
+      "parts": {
+        "C00_Body_Ink": "rbxassetid://79295644199798",
+        "C00_Body_Copper": "rbxassetid://136357773852516",
+        "C00_Body_Slate": "rbxassetid://123146668949694",
+        "C00_Body_Rubber": "rbxassetid://105675225562299",
+        "C00_Body_Steel": "rbxassetid://71060136472385",
+        "C00_Body_Petrol": "rbxassetid://125133926636671",
+        "C00_Body_Screen": "rbxassetid://138062130708192",
+        "C00_Body_LightCyan": "rbxassetid://87437661036052",
+        "C00_Body_LightAmber": "rbxassetid://90059909703220"
+      }
+    },
+    "T06": {
+      "name": "Polidor de pulso",
+      "parts": {
+        "T06_Rotor_Copper": "rbxassetid://73866577120829",
+        "T06_Body_Screen": "rbxassetid://90781064726782",
+        "T06_Body_Ink": "rbxassetid://91355921194075",
+        "T06_Body_Slate": "rbxassetid://75735225064047",
+        "T06_Body_Accent": "rbxassetid://109315425600066",
+        "T06_Body_LightViolet": "rbxassetid://125989397362093",
+        "T06_Rotor_CrystalDark": "rbxassetid://88138236319357",
+        "T06_Rotor_LightViolet": "rbxassetid://120243552854365",
+        "T06_Body_Rubber": "rbxassetid://107681940685528"
+      }
+    },
+    "M05": {
+      "name": "Sistema de lubrificação",
+      "parts": {
+        "M05_Body_Ink": "rbxassetid://86263063281469",
+        "M05_Body_Petrol": "rbxassetid://119727395306291",
+        "M05_Body_Rubber": "rbxassetid://126068883812580",
+        "M05_Body_Screen": "rbxassetid://128674074777225",
+        "M05_Body_Steel": "rbxassetid://135396259936439",
+        "M05_Body_Slate": "rbxassetid://94844378453715",
+        "M05_Body_LightCyan": "rbxassetid://77479475771576",
+        "M05_Body_Copper": "rbxassetid://94027570737951"
+      }
+    },
+    "M29": {
+      "name": "Estabilizador gravitacional",
+      "parts": {
+        "M29_Body_Screen": "rbxassetid://125583664662237",
+        "M29_Body_Steel": "rbxassetid://93963963082827",
+        "M29_Body_LightCyan": "rbxassetid://133953947452508",
+        "M29_Body_Ink": "rbxassetid://72202476532248",
+        "M29_Body_Indigo": "rbxassetid://75971252102384",
+        "M29_Body_Rubber": "rbxassetid://80098801260379",
+        "M29_Body_Slate": "rbxassetid://78807969496759",
+        "M29_Body_Glass": "rbxassetid://117600301930085"
+      }
+    },
+    "S01": {
+      "name": "Acelerador",
+      "parts": {
+        "S01_Body_Steel": "rbxassetid://86372316441583",
+        "S01_Body_Slate": "rbxassetid://131258567661898",
+        "S01_Body_LightCyan": "rbxassetid://133867050401451",
+        "S01_Body_Ink": "rbxassetid://123801293677243",
+        "S01_Body_Rubber": "rbxassetid://92323239744845",
+        "S01_Body_Petrol": "rbxassetid://73965666562031",
+        "S01_Body_Copper": "rbxassetid://134101417714378",
+        "S01_Body_Screen": "rbxassetid://83353622506329"
+      }
+    },
+    "P05": {
+      "name": "Estante técnica da oficina",
+      "parts": {
+        "P05_Body_Slate": "rbxassetid://85660640743767",
+        "P05_Body_Brick": "rbxassetid://89481608641402",
+        "P05_Body_Ochre": "rbxassetid://116842887906803",
+        "P05_Body_Steel": "rbxassetid://126243061533190",
+        "P05_Body_Petrol": "rbxassetid://121261928852909",
+        "P05_Body_Walnut": "rbxassetid://102480243470148"
+      }
+    },
+    "M08": {
+      "name": "Polidora de tambor",
+      "parts": {
+        "M08_Body_Steel": "rbxassetid://72374647467661",
+        "M08_Body_LightCyan": "rbxassetid://103050910680043",
+        "M08_Body_Slate": "rbxassetid://78376098384191",
+        "M08_Body_Ink": "rbxassetid://79128866532381",
+        "M08_Body_Amber": "rbxassetid://82802719999899",
+        "M08_Body_Rubber": "rbxassetid://96582283688305",
+        "M08_Body_Copper": "rbxassetid://97295609805665",
+        "M08_Body_Screen": "rbxassetid://137975260476194"
+      }
+    },
+    "P08": {
+      "name": "Diamante facetado do museu",
+      "parts": {
+        "P08_Body_CrystalLight": "rbxassetid://110738391136601",
+        "P08_Body_CrystalDark": "rbxassetid://84266338117939",
+        "P08_Body_Crystal": "rbxassetid://112091817224790"
+      }
+    },
+    "M04": {
+      "name": "Ventilador de resfriamento",
+      "parts": {
+        "M04_Fan_Ivory": "rbxassetid://84433672912236",
+        "M04_Body_Screen": "rbxassetid://75480266731131",
+        "M04_Body_Ink": "rbxassetid://76520788479541",
+        "M04_Body_Petrol": "rbxassetid://129666167603948",
+        "M04_Body_Rubber": "rbxassetid://80098801260379",
+        "M04_Body_Slate": "rbxassetid://132229805843508",
+        "M04_Body_Copper": "rbxassetid://116633876790777",
+        "M04_Body_Steel": "rbxassetid://119728951961966",
+        "M04_Body_LightCyan": "rbxassetid://100866575841213"
+      }
+    },
+    "R04": {
+      "name": "Cofre de rendimento",
+      "parts": {
+        "R04_Body_Ink": "rbxassetid://86579190690176",
+        "R04_Body_Slate": "rbxassetid://118974651236323",
+        "R04_Body_Rubber": "rbxassetid://84765743877768",
+        "R04_Body_Steel": "rbxassetid://85464633554288",
+        "R04_Body_Indigo": "rbxassetid://139569702417794",
+        "R04_Body_Copper": "rbxassetid://81583155573124"
+      }
+    },
+    "S04": {
+      "name": "Motor crono",
+      "parts": {
+        "S04_Body_Walnut": "rbxassetid://116222892044441",
+        "S04_Body_Rubber": "rbxassetid://117988354264438",
+        "S04_Body_Ivory": "rbxassetid://75028675932402",
+        "S04_Body_Ink": "rbxassetid://138249188133339",
+        "S04_Body_Steel": "rbxassetid://80233929247462",
+        "S04_Body_Slate": "rbxassetid://70729322835623",
+        "S04_Body_Copper": "rbxassetid://136324647042672",
+        "S04_Body_Petrol": "rbxassetid://92501789036039"
+      }
+    },
+    "P04": {
+      "name": "Balcão modular do laboratório",
+      "parts": {
+        "P04_Body_LightCyan": "rbxassetid://111009999610744",
+        "P04_Body_Slate": "rbxassetid://138262747391943",
+        "P04_Body_Steel": "rbxassetid://133380361879176",
+        "P04_Body_Ink": "rbxassetid://88939368001027",
+        "P04_Body_Ivory": "rbxassetid://124467325433016"
+      }
+    },
+    "M13": {
+      "name": "Torre de lixamento",
+      "parts": {
+        "M13_Body_Ochre": "rbxassetid://101968027318783",
+        "M13_Body_Rubber": "rbxassetid://97648398621206",
+        "M13_Body_LightCyan": "rbxassetid://81439779387148",
+        "M13_Body_Ink": "rbxassetid://86732827223238",
+        "M13_Body_Steel": "rbxassetid://118102013257305",
+        "M13_Body_Screen": "rbxassetid://113377093710544",
+        "M13_Body_Slate": "rbxassetid://122207898709940",
+        "M13_Body_Teal": "rbxassetid://117574770121317"
+      }
+    },
+    "M09": {
+      "name": "Turbo compressor",
+      "parts": {
+        "M09_Body_LightCyan": "rbxassetid://103839737443012",
+        "M09_Body_Steel": "rbxassetid://115477382825332",
+        "M09_Body_Ink": "rbxassetid://102472046700965",
+        "M09_Body_Screen": "rbxassetid://89712550545270",
+        "M09_Body_Rubber": "rbxassetid://104849460068949",
+        "M09_Body_Amber": "rbxassetid://115533067884867",
+        "M09_Body_Brick": "rbxassetid://132198033581445",
+        "M09_Body_Copper": "rbxassetid://134640762240974"
+      }
+    },
+    "P02": {
+      "name": "Furgão do Museu",
+      "parts": {
+        "P02_Body_Steel": "rbxassetid://125393571853050",
+        "P02_Body_LightWhite": "rbxassetid://89437352542076",
+        "P02_Body_Rubber": "rbxassetid://73967208589826",
+        "P02_Body_Brick": "rbxassetid://130487024550048",
+        "P02_Body_Petrol": "rbxassetid://85283986115139",
+        "P02_Body_Glass": "rbxassetid://72155317082638",
+        "P02_Body_Slate": "rbxassetid://97435325819414",
+        "P02_Body_Ivory": "rbxassetid://103452770225356",
+        "P02_Body_Ink": "rbxassetid://128801890464174",
+        "P02_Body_Copper": "rbxassetid://127750052933643"
+      }
+    },
+    "T04": {
+      "name": "Polidora rotativa profissional",
+      "parts": {
+        "T04_Body_Ink": "rbxassetid://106592390509672",
+        "T04_Body_Copper": "rbxassetid://91470532235762",
+        "T04_Body_Accent": "rbxassetid://121926826595260",
+        "T04_Rotor_Linen": "rbxassetid://81659573785883",
+        "T04_Body_Slate": "rbxassetid://95790527916913",
+        "T04_Rotor_Paper": "rbxassetid://87092681284001",
+        "T04_Rotor_Ivory": "rbxassetid://98754415983942"
+      }
+    },
+    "M17": {
+      "name": "Estação de afiação",
+      "parts": {
+        "M17_Body_Rubber": "rbxassetid://126068883812580",
+        "M17_Body_Copper": "rbxassetid://122441010781282",
+        "M17_Body_Steel": "rbxassetid://90362862966846",
+        "M17_Body_Slate": "rbxassetid://118997704176022",
+        "M17_Body_Teal": "rbxassetid://124407211145321",
+        "M17_Body_Amber": "rbxassetid://83366599184431",
+        "M17_Body_Ink": "rbxassetid://106737694945899"
+      }
+    },
+    "M32": {
+      "name": "Amplificador do infinito",
+      "parts": {
+        "M32_Body_LightViolet": "rbxassetid://113464079020459",
+        "M32_Body_Glass": "rbxassetid://108498458209382",
+        "M32_Body_Steel": "rbxassetid://119026388646389",
+        "M32_Body_Slate": "rbxassetid://77367585869510",
+        "M32_Body_Screen": "rbxassetid://84483394955885",
+        "M32_Body_Ink": "rbxassetid://91324680866986",
+        "M32_Body_Indigo": "rbxassetid://72266152200376",
+        "M32_Body_Rubber": "rbxassetid://77395708330111",
+        "M32_Body_Copper": "rbxassetid://139579111907536",
+        "M32_Body_LightCyan": "rbxassetid://74137379905998"
+      }
+    },
+    "P09": {
+      "name": "Minério bruto de estudo",
+      "parts": {
+        "P09_Body_Stone": "rbxassetid://133182175400682",
+        "P09_Body_StoneDark": "rbxassetid://110459824514244",
+        "P09_Body_StoneWarm": "rbxassetid://94065063948279"
+      }
+    },
+    "M12": {
+      "name": "Parede de ferramentas",
+      "parts": {
+        "M12_Body_Rubber": "rbxassetid://106338475811699",
+        "M12_Body_Ink": "rbxassetid://137933918785198",
+        "M12_Body_Copper": "rbxassetid://101636298389027",
+        "M12_Body_Teal": "rbxassetid://105308091527562",
+        "M12_Body_Steel": "rbxassetid://98353387665132",
+        "M12_Body_Slate": "rbxassetid://113442587634013",
+        "M12_Body_Amber": "rbxassetid://98943135242100"
+      }
+    },
+    "M24": {
+      "name": "Fábrica de nanorrobôs",
+      "parts": {
+        "M24_Body_Glass": "rbxassetid://137474346855730",
+        "M24_Body_Slate": "rbxassetid://110163311464556",
+        "M24_Body_LightCyan": "rbxassetid://90203389145489",
+        "M24_Body_Steel": "rbxassetid://117466978206553",
+        "M24_Body_Rubber": "rbxassetid://106338475811699",
+        "M24_Body_Screen": "rbxassetid://139908572998357",
+        "M24_Body_Ink": "rbxassetid://119364180955413",
+        "M24_Body_Ivory": "rbxassetid://120943484276265"
+      }
+    },
+    "R01": {
+      "name": "Prensa de fichas",
+      "parts": {
+        "R01_Body_Ink": "rbxassetid://114168061557470",
+        "R01_Body_Slate": "rbxassetid://94350124172255",
+        "R01_Body_Rubber": "rbxassetid://83811954704647",
+        "R01_Body_LightAmber": "rbxassetid://113078801962638",
+        "R01_Body_Steel": "rbxassetid://139055740812454",
+        "R01_Body_Copper": "rbxassetid://115458410567190"
+      }
+    },
+    "R02": {
+      "name": "Refinaria",
+      "parts": {
+        "R02_Body_Ink": "rbxassetid://129325619170701",
+        "R02_Body_Slate": "rbxassetid://100434775185292",
+        "R02_Body_Glass": "rbxassetid://91230916253256",
+        "R02_Body_Rubber": "rbxassetid://119344138960054",
+        "R02_Body_Copper": "rbxassetid://91716602447701",
+        "R02_Body_LightAmber": "rbxassetid://105358923509026",
+        "R02_Body_Steel": "rbxassetid://133497126416367"
+      }
+    },
+    "M16": {
+      "name": "Unidade de filtragem de ar",
+      "parts": {
+        "M16_Body_Ink": "rbxassetid://117194509773495",
+        "M16_Body_LightCyan": "rbxassetid://108918938101674",
+        "M16_Body_Rubber": "rbxassetid://80098801260379",
+        "M16_Body_Steel": "rbxassetid://92797143698724",
+        "M16_Body_Teal": "rbxassetid://76906794903316",
+        "M16_Body_Slate": "rbxassetid://113255552889060"
+      }
+    },
+    "R03": {
+      "name": "Motor a vapor",
+      "parts": {
+        "R03_Body_Ink": "rbxassetid://122485671673308",
+        "R03_Body_Steel": "rbxassetid://139079816441631",
+        "R03_Body_Screen": "rbxassetid://112198104366293",
+        "R03_Body_Copper": "rbxassetid://117612116085233",
+        "R03_Body_Rubber": "rbxassetid://119344138960054",
+        "R03_Body_LightAmber": "rbxassetid://133468038231939",
+        "R03_Body_Brick": "rbxassetid://134985173526516"
+      }
+    },
+    "T01": {
+      "name": "Pano de microfibra",
+      "parts": {
+        "T01_Body_Accent": "rbxassetid://140226708760286",
+        "T01_Body_Paper": "rbxassetid://118661858000843",
+        "T01_Body_Linen": "rbxassetid://71940557190687"
+      }
+    },
+    "M11": {
+      "name": "Polidor de arcos",
+      "parts": {
+        "M11_Body_Steel": "rbxassetid://80380175450690",
+        "M11_Body_LightCyan": "rbxassetid://139865899825366",
+        "M11_Body_Rubber": "rbxassetid://114951934270918",
+        "M11_Body_Slate": "rbxassetid://123985707163982",
+        "M11_Body_Amber": "rbxassetid://86109173804976",
+        "M11_Body_Screen": "rbxassetid://138107112355552",
+        "M11_Body_Ink": "rbxassetid://77508691873255",
+        "M11_Body_Copper": "rbxassetid://135000064135305"
+      }
+    },
+    "M14": {
+      "name": "Máquina de polimento CNC",
+      "parts": {
+        "M14_Body_Glass": "rbxassetid://97721913321429",
+        "M14_Body_Teal": "rbxassetid://84931985773465",
+        "M14_Body_Ink": "rbxassetid://132876208310125",
+        "M14_Body_Copper": "rbxassetid://77201649892194",
+        "M14_Body_Rubber": "rbxassetid://96582283688305",
+        "M14_Body_LightCyan": "rbxassetid://100217609928820",
+        "M14_Body_Screen": "rbxassetid://71009339317988",
+        "M14_Body_Slate": "rbxassetid://96007672170407",
+        "M14_Body_Steel": "rbxassetid://117047694518187"
+      }
+    },
+    "M31": {
+      "name": "Bateria de antimatéria",
+      "parts": {
+        "M31_Body_Steel": "rbxassetid://122773395887847",
+        "M31_Body_LightViolet": "rbxassetid://113915822825361",
+        "M31_Body_Indigo": "rbxassetid://77300607336485",
+        "M31_Body_Copper": "rbxassetid://91620141184690",
+        "M31_Body_Ink": "rbxassetid://137456036667839",
+        "M31_Body_Screen": "rbxassetid://133046035428126",
+        "M31_Body_Rubber": "rbxassetid://106338475811699"
+      }
+    },
+    "T02": {
+      "name": "Esponja de polimento básica",
+      "parts": {
+        "T02_Body_Walnut": "rbxassetid://86392594054287",
+        "T02_Body_Teal": "rbxassetid://131942985077682",
+        "T02_Body_Ochre": "rbxassetid://121653795463848",
+        "T02_Body_Olive": "rbxassetid://83139587102798",
+        "T02_Body_Accent": "rbxassetid://109715657793584"
+      }
+    },
+    "M15": {
+      "name": "Braço robótico",
+      "parts": {
+        "M15_Body_Copper": "rbxassetid://121406134934650",
+        "M15_Body_Ink": "rbxassetid://94570061830235",
+        "M15_Body_LightCyan": "rbxassetid://121117337629432",
+        "M15_Body_Rubber": "rbxassetid://104849460068949",
+        "M15_Body_Slate": "rbxassetid://105460900882457",
+        "M15_Body_Teal": "rbxassetid://107270820193258",
+        "M15_Body_Steel": "rbxassetid://93968174289051",
+        "M15_Body_Screen": "rbxassetid://122346982562622"
+      }
+    },
+    "T03": {
+      "name": "Almofada de polimento mecânico",
+      "parts": {
+        "T03_Rotor_Steel": "rbxassetid://74391326568103",
+        "T03_Rotor_Accent": "rbxassetid://71867941300277",
+        "T03_Body_Copper": "rbxassetid://103846071721394",
+        "T03_Body_Ink": "rbxassetid://140301293078957",
+        "T03_Rotor_Slate": "rbxassetid://88986055686357",
+        "T03_Body_Accent": "rbxassetid://101589091867073",
+        "T03_Body_Rubber": "rbxassetid://105530774477688"
+      }
+    },
+    "T05": {
+      "name": "Ferramenta de precisão avançada",
+      "parts": {
+        "T05_Rotor_Accent": "rbxassetid://98068956792924",
+        "T05_Body_Copper": "rbxassetid://135438932039816",
+        "T05_Body_Ink": "rbxassetid://95490381212951",
+        "T05_Rotor_Slate": "rbxassetid://130943649632686",
+        "T05_Body_Ivory": "rbxassetid://109487173582134",
+        "T05_Rotor_Crystal": "rbxassetid://99874699251418",
+        "T05_Body_LightCyan": "rbxassetid://123953948152117",
+        "T05_Body_Accent": "rbxassetid://100078772800372",
+        "T05_Body_Screen": "rbxassetid://134667111099559"
+      }
+    },
+    "M10": {
+      "name": "Motor V8 de polimento",
+      "parts": {
+        "M10_Body_Rubber": "rbxassetid://80098801260379",
+        "M10_Body_Amber": "rbxassetid://108166940072454",
+        "M10_Body_Screen": "rbxassetid://121095047019619",
+        "M10_Body_LightCyan": "rbxassetid://126187325383824",
+        "M10_Body_Brick": "rbxassetid://71593958099149",
+        "M10_Body_Steel": "rbxassetid://124627846625374",
+        "M10_Body_Slate": "rbxassetid://81032178784667",
+        "M10_Body_Copper": "rbxassetid://124547448697376",
+        "M10_Body_Ink": "rbxassetid://134052814463127"
+      }
+    },
+    "P01": {
+      "name": "Bancada de lapidação",
+      "parts": {
+        "P01_Body_Ink": "rbxassetid://103288455282915",
+        "P01_Body_Copper": "rbxassetid://102173571374709",
+        "P01_Body_Petrol": "rbxassetid://71101142977106",
+        "P01_Body_Walnut": "rbxassetid://97718497001655",
+        "P01_Body_Oak": "rbxassetid://127882903779085",
+        "P01_Body_Steel": "rbxassetid://77073909107411"
+      }
+    },
+    "M30": {
+      "name": "Forja de energia",
+      "parts": {
+        "M30_Body_Steel": "rbxassetid://105696196640598",
+        "M30_Body_Indigo": "rbxassetid://89212522418482",
+        "M30_Body_Slate": "rbxassetid://140622598878675",
+        "M30_Body_LightAmber": "rbxassetid://134109355169540",
+        "M30_Body_Ink": "rbxassetid://89725171997353",
+        "M30_Body_Copper": "rbxassetid://135500541836411",
+        "M30_Body_Rubber": "rbxassetid://126068883812580",
+        "M30_Body_Screen": "rbxassetid://114388179052878"
+      }
+    },
+    "M28": {
+      "name": "Erosor cronológico",
+      "parts": {
+        "M28_Body_Rubber": "rbxassetid://104849460068949",
+        "M28_Body_Ivory": "rbxassetid://84776594983871",
+        "M28_Body_Copper": "rbxassetid://77844890327784",
+        "M28_Body_Ink": "rbxassetid://123714405034935",
+        "M28_Body_Screen": "rbxassetid://110503925117001",
+        "M28_Body_Steel": "rbxassetid://92797143698724",
+        "M28_Body_Indigo": "rbxassetid://103986249135907",
+        "M28_Body_Walnut": "rbxassetid://88808739745907",
+        "M28_Body_Slate": "rbxassetid://134694861853679"
+      }
+    },
+    "M18": {
+      "name": "Coletor de poeira do ciclone",
+      "parts": {
+        "M18_Body_LightCyan": "rbxassetid://83171378538137",
+        "M18_Body_Steel": "rbxassetid://106195949762542",
+        "M18_Body_Copper": "rbxassetid://91226426046699",
+        "M18_Body_Ink": "rbxassetid://140582914836466",
+        "M18_Body_Teal": "rbxassetid://139111419178889",
+        "M18_Body_Rubber": "rbxassetid://106338475811699",
+        "M18_Body_Slate": "rbxassetid://102761488923084",
+        "M18_Body_Screen": "rbxassetid://96237156595364"
+      }
+    },
+    "M20": {
+      "name": "Gerador de plasma",
+      "parts": {
+        "M20_Body_LightViolet": "rbxassetid://136884204911190",
+        "M20_Body_Ivory": "rbxassetid://108083142033471",
+        "M20_Body_Rubber": "rbxassetid://96582283688305",
+        "M20_Body_Screen": "rbxassetid://139950032266505",
+        "M20_Body_Glass": "rbxassetid://128588264004306",
+        "M20_Body_Slate": "rbxassetid://108375416714666",
+        "M20_Body_Steel": "rbxassetid://92795190791942",
+        "M20_Body_Ink": "rbxassetid://129774164552601",
+        "M20_Body_Copper": "rbxassetid://95022350288326"
+      }
+    },
+    "M25": {
+      "name": "Supercomputador",
+      "parts": {
+        "M25_Body_Slate": "rbxassetid://115103139895381",
+        "M25_Body_Ink": "rbxassetid://132831130918494",
+        "M25_Body_LightCyan": "rbxassetid://140259118643253",
+        "M25_Body_Steel": "rbxassetid://80704952163638",
+        "M25_Body_Screen": "rbxassetid://97936706289564",
+        "M25_Body_Ivory": "rbxassetid://91782853994292",
+        "M25_Body_Rubber": "rbxassetid://77395708330111"
+      }
+    },
+    "M22": {
+      "name": "Painel de calibração",
+      "parts": {
+        "M22_Body_LightCyan": "rbxassetid://106855674954012",
+        "M22_Body_Steel": "rbxassetid://84948109511130",
+        "M22_Body_Ink": "rbxassetid://113536941189705",
+        "M22_Body_Slate": "rbxassetid://113255552889060",
+        "M22_Body_Rubber": "rbxassetid://80098801260379",
+        "M22_Body_Ivory": "rbxassetid://76906794903316",
+        "M22_Body_Screen": "rbxassetid://96228867763394",
+        "M22_Body_Copper": "rbxassetid://108515895735381"
+      }
+    },
+    "M23": {
+      "name": "Reator de fusão",
+      "parts": {
+        "M23_Body_Ink": "rbxassetid://89725171997353",
+        "M23_Body_Screen": "rbxassetid://114388179052878",
+        "M23_Body_Copper": "rbxassetid://130717931534268",
+        "M23_Body_Slate": "rbxassetid://88476152910381",
+        "M23_Body_LightAmber": "rbxassetid://101198541133484",
+        "M23_Body_Rubber": "rbxassetid://126068883812580",
+        "M23_Body_Ivory": "rbxassetid://131913421940197",
+        "M23_Body_Steel": "rbxassetid://105696196640598",
+        "M23_Body_Glass": "rbxassetid://88594193952341"
+      }
+    },
+    "M01": {
+      "name": "Polidora rotativa",
+      "parts": {
+        "M01_Body_LightCyan": "rbxassetid://110072412011699",
+        "M01_Body_Rubber": "rbxassetid://97648398621206",
+        "M01_Body_Steel": "rbxassetid://139665281690491",
+        "M01_Body_Copper": "rbxassetid://104974763354780",
+        "M01_Body_Ink": "rbxassetid://112664214940729",
+        "M01_Body_Screen": "rbxassetid://110196797893001",
+        "M01_Body_Petrol": "rbxassetid://83949823310613"
+      }
+    },
+    "M03": {
+      "name": "Escova automática",
+      "parts": {
+        "M03_Body_Rubber": "rbxassetid://104849460068949",
+        "M03_Body_Screen": "rbxassetid://136645533206986",
+        "M03_Body_Ink": "rbxassetid://89817648485750",
+        "M03_Body_Copper": "rbxassetid://110971134212147",
+        "M03_Body_LightCyan": "rbxassetid://109854717268792",
+        "M03_Body_Petrol": "rbxassetid://127379975193848",
+        "M03_Body_Slate": "rbxassetid://104438000170039",
+        "M03_Body_Steel": "rbxassetid://75760756779431"
+      }
+    },
+    "M06": {
+      "name": "Ar condicionado",
+      "parts": {
+        "M06_Body_Ink": "rbxassetid://72390331622228",
+        "M06_Body_Petrol": "rbxassetid://117448310696567",
+        "M06_Body_LightCyan": "rbxassetid://137321928093663",
+        "M06_Body_Steel": "rbxassetid://105872655608197",
+        "M06_Body_Slate": "rbxassetid://113442587634013",
+        "M06_Body_Rubber": "rbxassetid://106338475811699"
+      }
+    },
+    "M07": {
+      "name": "Lançador de ar comprimido",
+      "parts": {
+        "M07_Body_Ink": "rbxassetid://112578459720676",
+        "M07_Body_Brick": "rbxassetid://133863070412341",
+        "M07_Body_LightCyan": "rbxassetid://129388240728161",
+        "M07_Body_Steel": "rbxassetid://104776676340664",
+        "M07_Body_Amber": "rbxassetid://127921098641372",
+        "M07_Body_Copper": "rbxassetid://80298889692629",
+        "M07_Body_Rubber": "rbxassetid://97648398621206",
+        "M07_Body_Screen": "rbxassetid://136331313465032"
+      }
+    },
+    "M19": {
+      "name": "Polidor de laser",
+      "parts": {
+        "M19_Body_Steel": "rbxassetid://102581580656028",
+        "M19_Body_LightCyan": "rbxassetid://74878163920561",
+        "M19_Body_Ink": "rbxassetid://118868350330907",
+        "M19_Body_Copper": "rbxassetid://94245371715807",
+        "M19_Body_Screen": "rbxassetid://97419437312074",
+        "M19_Body_Rubber": "rbxassetid://97648398621206",
+        "M19_Body_Ivory": "rbxassetid://71729133377288",
+        "M19_Body_Slate": "rbxassetid://132173246294589"
+      }
+    },
+    "M27": {
+      "name": "Alterador de realidade",
+      "parts": {
+        "M27_Body_Copper": "rbxassetid://75401084996977",
+        "M27_Body_Ink": "rbxassetid://134542340573841",
+        "M27_Body_Slate": "rbxassetid://83380355917566",
+        "M27_Body_Violet": "rbxassetid://79996309698593",
+        "M27_Body_LightCyan": "rbxassetid://97955791910671",
+        "M27_Body_Rubber": "rbxassetid://96582283688305",
+        "M27_Body_Steel": "rbxassetid://95835300893542",
+        "M27_Body_Indigo": "rbxassetid://77241039989582",
+        "M27_Body_LightViolet": "rbxassetid://94775133131398",
+        "M27_Body_Screen": "rbxassetid://84009581369201"
+      }
+    },
+    "P10": {
+      "name": "Luminária industrial",
+      "parts": {
+        "P10_Body_LightWhite": "rbxassetid://140179235603805",
+        "P10_Body_Slate": "rbxassetid://123957493968060",
+        "P10_Body_Copper": "rbxassetid://114301824812649"
+      }
+    }
+  }
+}

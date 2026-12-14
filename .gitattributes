@@ -1,0 +1,16 @@
+* text=auto eol=lf
+*.luau text eol=lf
+*.py text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+
+# Binários: nunca normalizar.
+*.blend -text
+*.glb -text
+*.png -text
+*.jpg -text
+*.jpeg -text
+*.rbxlx -text
+*.rbxl -text

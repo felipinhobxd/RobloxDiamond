@@ -1,0 +1,91 @@
+{
+  "reviewedPages": {
+    "1": 59,
+    "2": 45,
+    "3": 59,
+    "4": 7
+  },
+  "notes": [
+    {
+      "v": 1,
+      "range": "00:00–01:25",
+      "notes": [
+        "Converter row: yellow central machine, green screen, separate collect step after countdown; money remains pending until E collect.",
+        "Rate upgrades physically right of converter: coin press 10→2, refinery 10→3, steam unit 10→4, gold safe 10→5. Gold safe costs 1M.",
+        "Speed upgrades physically left: equipment accelerator 4s, turbo fan 3s, spark coil 2s, Motor Crono 1s costs 500K.",
+        "Main house: suspended target, moving contact brushes and ceiling rail, wood floor pitched open beam roof, couch/bookshelf/guitar/rug, side garage. Office door150K; lab8M.",
+        "Garage: red compressed-air tanks, concrete room, cement-drum polisher, white turbo, V8 buffer, blue wheeled arc machine65K (3900/3s), tool wall50K (+50%).",
+        "Office unlock at01:10 shared for server. Distinct wall-shelf rotary tool500K, base1.5K/friction. Sanding tower250K (4200/2s)."
+      ]
+    },
+    {
+      "v": 2,
+      "range": "00:00–01:36",
+      "notes": [
+        "00:00–00:46 recording browses Roblox listing. Actual game loads00:47–00:51; lobby starts00:52.",
+        "Lobby third-person tiled plaza, stalls around perimeter (upgrades, skins, shop, Christmas/event), leaderboards left, separate doors/queues1/1 2/2 4/4, chapter2 portal. Not workshop spawn.",
+        "UI left small colored emoji squares: blue upgrades, yellow cart shop, green star classes, purple palette skins, gray settings; white Fredoka titles black outline, dark-gray rounded modal cards.",
+        "Skin box horizontal roulette with physical polisher thumbnail and rarity stripe, center pointer, purple skip, equip/next buttons. Initial2free boxes shown.",
+        "Classes UI: left4equip slots, center card preview, right scrolling odds; two free normal spins, lucky spins, pity epic-or-better15.",
+        "Normal class odds visible: elbow grease22%, sandpaper hands19%, gem pocket15%, buffer12%, runner10%, jackpot4%, pressurewasher3%, wax3%, laser2%, reflection1%; missing rare classes remainder to verify native labels. Lucky odds separate.",
+        "Class preview descriptions: gem pocket+10% gems; laser hold from distance1.5xshine; wax bottle+30%10s cooldown20; clone+10%friction and machines+50%; pressurewasher stronger tool."
+      ]
+    },
+    {
+      "v": 1,
+      "range": "01:25–03:44",
+      "notes": [
+        "Mostly continuous manual rubbing + simultaneous machine tick numbers. Global progress250B, stageSuavizado. MechanicalPad uses handleless black disk/red nub; rotary tool purchased02:28 ($500K), red pistol grip+white motor, black disk/white bristle rim+sidehandles.",
+        "Converter at00:53–00:58 reserves all shine, fills ~3s then displays ready amount; cash not granted automatically; E collect grants money.",
+        "03:18 gold safe purchased1M, main rate changes10→5; time still3s (equipment gear4s, turbo3s already purchased, coil2s not? native labels indicateallreductionmodelsvisible butowned statusbycolor).",
+        "Overhead contacttools swing while long brushes extendtoward target; machines are unique models and purchase once, not15 identical shape5-level pads."
+      ]
+    },
+    {
+      "v": 2,
+      "range": "01:36–04:10",
+      "notes": [
+        "Exact normal class odds100% across12: Graxa de cotovelo22, Mãos de Lixa19, Bolso de Gemas15, Buffer12, Corredor10, Minerador de Barganhas5, Sequência de Brilho4, Jackpot4, Garrafa de Cera3, Lavadora de Pressão3, Polidor de Laser2, Reflexão1.",
+        "Classes: elbow autoClick every1.25s anydistance; hands+15%manual; gemPocket+10%gems; buffer+10%auto; runner+20%movement; bargain10%off rooms/machines/tools/upgrades; streak+1%perclick upto25 resetsafter2s; jackpot10% x10,10%zero; wax+30%10s cooldown20; laser1.5x cleaningdistance; reflectionevery.5s+50%shine+10%progress andmachines+50%.",
+        "8 permanentupgrades: BraçosFortes7.5%, BrilhoSortudo2%chance2x, AjusteMáquina7.5%, MelhoresTaxas5%, ConversãoRápida4%, VantagemInicial25cash, PésRápidos2%, LocalizadorGemas2.5%. Tenlevels. Gem costs visible10,20,30,50, next? Use explicit table forunseen. Each hasseparateRobuxpurchasebutton3,6,7,11 observednotintegratedyet.",
+        "Lobby: tiledcentralcourt infrontwhitepitchedroofhouse, roadperimeter forestwoodfence. Stalls/shop/upgrades/classes, boxes basic/premium/exclusive, giftgroupreward, Christmas portal3pads, leaderboards, chapter2portalafterchapter1.",
+        "Start flow03:51 hostConfig 1–4players, friends/public (disabledsolo), expires20s. SelectthenComeçar; queue greencountfloor and1/1 forsolo, countdown5s, aerialcamera04:04–04:07, blackloading04:08. Fullhouseplayis separatefromlobby."
+      ]
+    },
+    {
+      "v": 1,
+      "range": "04:34–09:48 EOF",
+      "notes": [
+        "All59pages now reviewed. Mostly rotarymanual+auto; shop showssevenpasses(no purchases):2xshine85,2xcash59,2xgems115,walk25,goldtool59,diamondtool115,VIP59. Labunlock8M at08:32; haslaser15M(76000/2.5s),plasma36M(180000/3s),sonic85M(510000/3s),calibration120M(+60%auto),fusion350M(+75%all). Basement500Mstairs. Endquitapp09:46. Convertertime1s viaMotorCrono500K08:27."
+      ]
+    },
+    {
+      "v": 2,
+      "range": "04:11–08:57 EOF",
+      "notes": [
+        "V2 fully reviewed all45pages00:00–08:57. Starts lobby; ends quitting Roblox. Main manual tool sponge$200 base8? nativezoom needed; garage pad10K base100. Main auto rotator$5, electricbuffer$60 (13/1.2s), railbrush180(50/1.5s), fan350(+50%auto), lubrication800(+25%all), AC1200(+20%all). Converter rate costs10,1000,50000,1000000. Speed10,500,unknown,500000. 5s base confirmed; separate collect. Actual targetchanges rough→brushed at10000. No completion in V2."
+      ]
+    },
+    {
+      "v": 3,
+      "range": "00:00–01:13",
+      "notes": [
+        "Starts midrun1.43B/250B,precisiontoollevel3; stagesMelhorado from1B. PolidorBuracosNegros1B1600000/2.5s visible00:53. Basementdownstairsdarknavywithcyan/purpletrim,gridfloor,serverracks,quantumchamber+purplefloatingcubeportal. Labtoolupgradeslvl3->4cost60M80K->105K;lvl4->5cost120M105K->125K;max5."
+      ]
+    },
+    {
+      "v": 3,
+      "range": "01:13–10:45 EOF",
+      "notes": [
+        "All59pages chronologicalreviewcompleted. Labprecisionniv4->5 at01:43 power105K125Kcost120M. NanoFactorymachinevisible(lab6thauto). Supercomputerserverrackbuff. Basementblackhole1B1.6M2.5s,reality2.4B4.3M3s,chrono5.5B9.8M3s,gravity8B+50%auto,antimatterbattery17B+50%all,infinity22B+100%all,energycoreforgemachinestat1.5MK. Stages:Brilhanteat5B(2%),Polidoat125B(50%),ESPELHO PERFEITOat250B. Stagegeometrysmoothsratherthanonlydirtvanishing. Finaleautomatic09:27 goal250B;blacktransition,avatarphoneMuseumcall;red/whiteMuseumtruckarrivesroad;avatarcarriesorboutside;staffexchangebriefcasecash;marbleblackwhitemuseumcheckerfloorredwalls,goldglasscase,pedestal,redvelvetrope,crowdflashbulbs,plaquepolishedbyplayernames;finishsummaryat10:35paperlikewhitebox250B-polish37machines50m53smanual7238(+890.7M);reward1100gems;ReturnLobbybutton. No actualrepeatrebirthbonus30%."
+      ]
+    },
+    {
+      "v": 4,
+      "range": "00:00–00:54",
+      "notes": [
+        "Chapter2intro meteorcrashescar;NPCphonebanknews;garagefirstroom;startingtoolgardentrowelgreenhandlemetalhead. Targetouter-shell10M, shardscurrencybluefragmenticonnotpolish;mainconverterfreebuildsame10:1base5s;rate10upgrade andspeed10upgrade;livingroomgate2500;yellowoldtoolsdroppedground."
+      ]
+    }
+  ]
+}

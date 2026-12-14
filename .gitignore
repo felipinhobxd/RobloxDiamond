@@ -1,0 +1,26 @@
+# Mídia de referência: fica apenas na máquina local.
+*.mp4
+reference_analysis/*
+!reference_analysis/index.json
+!reference_analysis/complete/
+reference_analysis/complete/*
+!reference_analysis/complete/manifest.json
+!reference_analysis/complete/review_journal.json
+
+# Snapshots manuais antigos (o histórico agora fica no Git).
+backups/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Sistema / editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Roblox / segredos
+*.rbxl.lock
+.env
+.env.*
