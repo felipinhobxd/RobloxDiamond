@@ -4,6 +4,7 @@ local G=RS:WaitForChild("DiamondGame") local C=require(G.Config) local W=require
 local Art=require(G.ArtLibrary)
 local P=require(script.Parent.ProfileStore) local Action,State,Effect=G.Action,G.State,G.Effect local rng=Random.new()
 local Travel=require(script.Parent.PlaceTravel)
+local MuseumStore=require(script.Parent.MuseumStore)
 local introSerial=0
 local Atrium=require(G:WaitForChild("Atrium"))
 local Market=require(G:WaitForChild("MarketCatalog"))
@@ -15,7 +16,12 @@ local function near(p,part,dist)
 end
 local function defaultRun(chapter) return {Chapter=chapter or 1,Progress=0,Phase=1,Machines={},Areas={['1']=true},Rate=0,Speed=0,Built=false,Delivered=false,Elapsed=0,ManualCleans=0} end
 local function runData(r)
- local d={} for _,k in {"Chapter","Progress","Phase","Machines","Areas","Rate","Speed","Built","Delivered","Elapsed","ManualCleans"} do local v=r[k] d[k]=if type(v)=="table" then P.Copy(v) else v end return d
+ local d={}
+ for _,k in {"Chapter","Progress","Phase","Machines","Areas","Rate","Speed","Built","Delivered","Elapsed","ManualCleans"} do
+  local v=r[k]
+  d[k]=if type(v)=="table" then P.Copy(v) else v
+ end
+ return d
 end
 function S.Preserve(p)
  local pr,rt=S.Profiles[p],S.Runtime[p] if pr and rt and rt.Run then pr.Data.Run=runData(rt.Run) end
@@ -518,6 +524,8 @@ function S.Deliver(p)
   local before=d.Gems
   d.Completed+=1 reward(member,d,{Gems=100,Name="Prêmio do Museu"})
   S.Preserve(member)
+  local museumUserId,museumName=member.UserId,member.DisplayName
+  task.spawn(function() MuseumStore.Save(museumUserId,museumName,r,d) end)
   if pedestal and workspace.StreamingEnabled then
    member:AddReplicationFocus(pedestal)
    task.delay(18,function()
@@ -633,6 +641,7 @@ function S.Join(p)
  if not pr then p:Kick(err) return end
  if not p.Parent then P.Save(pr,true) return end
  S.Profiles[p]=pr
+ S.Closing[p]=nil
  S.Runtime[p]={Mode=if ticket then "Arriving" else "Lobby",NextChapter=1,
   TravelMessage=if ticket then "👥 Preparando a partida…" else nil}
  local d=pr.Data if d.LastSeen and os.time()-d.LastSeen>43200 then d.Playtime=0 d.Claims={} end
@@ -643,6 +652,7 @@ function S.Join(p)
   ch:PivotTo(if rt.Run then rt.Run.Plot.Entry.CFrame*CFrame.new(0,3,0) else CFrame.new(W.LobbyPosition))
  end
  p.CharacterAdded:Connect(character) if p.Character then task.spawn(character,p.Character) end S.Push(p)
+ if pr.Recovered then notify(p,"♻️ Seu progresso foi recuperado de uma cópia de segurança.","info") end
  if ticket then acceptArrival(p,ticket) elseif studioWorkshop then S.EnterWorkshop({Host=p,Members={p},Chapter=1}) end
 end
 function S.Leave(p)
@@ -650,7 +660,23 @@ function S.Leave(p)
  local pr,rt=S.Profiles[p],S.Runtime[p] if pr then S.Closing[p]=pr pr.Data.LastSeen=os.time() end
  if rt and rt.Run then local r=rt.Run r.Members[p]=nil if not next(r.Members) then S.Runs[r.Plot:GetAttribute("Index")]=nil r.Plot:SetAttribute("Owner",0) end end
  S.Profiles[p]=nil S.Runtime[p]=nil
- if pr then if not P.Save(pr,true) then warn("Diamond profile save failed: "..p.UserId) end end S.Closing[p]=nil
+ if not pr then return end
+ if P.Save(pr,true) then
+  S.Closing[p]=nil
+  return
+ end
+ warn("Diamond profile save failed: "..p.UserId)
+ -- Mantém o perfil em S.Closing e tenta novamente. O BindToClose também
+ -- inclui esses perfis, então um shutdown não perde a última tentativa.
+ task.spawn(function()
+  for attempt=2,6 do
+   task.wait(attempt*2)
+   if S.Profiles[p] then S.Closing[p]=nil return end
+   if P.Save(pr,true) then S.Closing[p]=nil return end
+  end
+  -- Mantém o perfil em S.Closing para o BindToClose tentar uma última vez.
+  warn("Diamond profile save failed permanently: "..p.UserId)
+ end)
 end
 function S.Tick(dt)
  local now=workspace:GetServerTimeNow()
@@ -717,6 +743,7 @@ function S.Start()
  end
  Players.PlayerAdded:Connect(S.Join) Players.PlayerRemoving:Connect(S.Leave)
  for _,p in Players:GetPlayers() do task.spawn(S.Join,p) end
+ if not Travel.IsWorkshop then MuseumStore.Start() end
  Action.OnServerEvent:Connect(function(p,kind,id,hit) if kind=="clean" then S.Clean(p,id,hit) else S.Handle(p,kind,id) end end)
  game:GetService("ProximityPromptService").PromptTriggered:Connect(function(prompt,p)
   local rt=S.Runtime[p] if not rt or rt.Mode=="Travel" or rt.Mode=="Arriving" or not near(p,prompt.Parent,14) then return end

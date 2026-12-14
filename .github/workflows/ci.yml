@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Gerar installer
+        run: python package_game.py
+
+      - name: Conferir se o installer está atualizado
+        run: git diff --exit-code -- InstallDiamondGame.luau
+
+      - name: Instalar Luau 0.750
+        run: |
+          curl -fsSL -o /tmp/luau.zip https://github.com/luau-lang/luau/releases/download/0.750/luau-ubuntu.zip
+          unzip -q /tmp/luau.zip -d /tmp/luau
+          chmod +x /tmp/luau/luau /tmp/luau/luau-compile
+
+      - name: Validar sintaxe Luau
+        run: |
+          find src art3d -name '*.luau' -print0 | xargs -0 -n1 /tmp/luau/luau-compile --only-parse
+          /tmp/luau/luau-compile --only-parse InstallDiamondGame.luau
+          /tmp/luau/luau-compile --only-parse qa_runtime.luau
+
+      - name: Compilar scripts Python
+        run: python -m compileall -q package_game.py analyze_reference.py tests
+
+      - name: Validar JSONs versionados
+        run: python tests/validate_json.py
+
+      - name: Rodar testes de empacotamento
+        env:
+          LUAU_EXE: /tmp/luau/luau
+        run: python -m unittest discover -s tests -v

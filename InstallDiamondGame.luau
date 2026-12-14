@@ -2552,21 +2552,41 @@ local HTTP=game:GetService("HttpService")
 local Run=game:GetService("RunService")
 local name=if Run:IsStudio() then "DiamondCleaner_Studio_v1" else "DiamondCleaner_v1"
 local store=DS:GetDataStore(name)
+local backupStore=DS:GetDataStore(name.."_backup")
 local session=game.JobId..HTTP:GenerateGUID(false)
+local LOCK_SECONDS=180
+-- O autosave acontece a cada 60 s. Uma margem de 150 s evita que dois
+-- servidores assumam o mesmo perfil durante uma oscilação do DataStore.
+local HEARTBEAT_STALE=150
+
 function P.New()
  return {Version=2,Cash=0,Shine=0,Gems=0,Tool=1,ToolLevel=1,Area=1,Class=0,Skin=1,Cycle=1,Progress=0,Completed=0,TotalManual=0,TotalEarned=0,TotalConverted=0,Playtime=0,Daily=0,Streak=0,Spins=2,LuckySpins=0,SpinCount=0,Boxes=2,PremiumBoxes=0,Machines={},Upgrades={0,0,0,0,0,0,0,0},OwnedClasses={},OwnedSkins={['1']=true},Claims={},Tutorial=false,RaceWins=0,PendingCash=0,EquippedSlots={0,0,0,0},ClassSlots=1,SelectedSlot=1,OwnedTools={['1']=true},ToolLevels={['1']=1},Boosts={}}
 end
 function P.Copy(t)
- local o={} for k,v in t do o[k]=if type(v)=="table" then P.Copy(v) else v end return o
+ local o={}
+ for k,v in t do
+  o[k]=if type(v)=="table" then P.Copy(v) else v
+ end
+ return o
 end
 function P.Migrate(d)
- if (d.Version or 1)<2 then
+ d.Version=tonumber(d.Version) or 1
+ d.Machines=if type(d.Machines)=="table" then d.Machines else {}
+ d.Upgrades=if type(d.Upgrades)=="table" then d.Upgrades else {}
+ d.Tool=tonumber(d.Tool) or 1
+ d.ToolLevel=tonumber(d.ToolLevel) or 1
+ d.Area=tonumber(d.Area) or 1
+ d.Class=tonumber(d.Class) or 0
+ d.Progress=tonumber(d.Progress) or 0
+ d.TotalConverted=tonumber(d.TotalConverted) or 0
+ if d.Version<2 then
   d.LegacyBuild={Tool=d.Tool,Area=d.Area,Machines=P.Copy(d.Machines),Upgrades=P.Copy(d.Upgrades),Class=d.Class}
-  local u=d.Upgrades d.Upgrades={math.min(10,u[1]*2),0,math.min(10,math.floor(u[2]*1.6)),math.min(10,u[3]*2),math.min(10,u[4]*3),0,0,0}
+  local u=d.Upgrades
+  d.Upgrades={math.min(10,(tonumber(u[1]) or 0)*2),0,math.min(10,math.floor((tonumber(u[2]) or 0)*1.6)),math.min(10,(tonumber(u[3]) or 0)*2),math.min(10,(tonumber(u[4]) or 0)*3),0,0,0}
   d.Class=({0,2,4,3,12})[d.Class] or 0 d.OwnedClasses={} if d.Class>0 then d.OwnedClasses[tostring(d.Class)]=true end
   d.EquippedSlots={d.Class,0,0,0} d.OwnedTools={} d.ToolLevels={}
   d.Tool=math.min(d.Tool,5) for i=1,d.Tool do d.OwnedTools[tostring(i)]=true d.ToolLevels[tostring(i)]=if i==d.Tool then d.ToolLevel else 1 end
-  local machines={} for k,v in d.Machines do if v>0 then machines[k]=true end end
+  local machines={} for k,v in d.Machines do if (tonumber(v) or 0)>0 then machines[k]=true end end
   local areas={} for i=1,d.Area do areas[tostring(i)]=true end
   d.Run={Progress=d.Progress,Machines=machines,Areas=areas,Rate=0,Speed=0,Built=d.TotalConverted>0,Chapter=1}
   d.Version=2
@@ -2574,56 +2594,145 @@ function P.Migrate(d)
  for k,v in P.New() do if d[k]==nil then d[k]=if type(v)=="table" then P.Copy(v) else v end end
  return d
 end
-local function loadOnce(player)
- local key="User_"..player.UserId
- local locked=false
- local ok,record=pcall(function()
+
+local function lock(now)
+ return {Id=session,Until=now+LOCK_SECONDS,Heartbeat=now}
+end
+
+-- A lock ativa normalmente é renovada a cada autosave (60 s). Se o heartbeat
+-- ficar velho, o servidor anterior provavelmente morreu e a sessão pode ser
+-- recuperada sem esperar os 180 s completos.
+local function canTake(old,now)
+ local lease=type(old)=="table" and old.Lock
+ if type(lease)=="table" and lease.Id~=session and (tonumber(lease.Until) or 0)>now then
+  local heartbeat=tonumber(lease.Heartbeat) or now
+  return now-heartbeat>=HEARTBEAT_STALE
+ end
+ return true
+end
+
+local function profileFrom(record,player,key,recovered)
+ return {Data=record.Data,Key=key,Player=player,Saving=false,Released=false,LastSave=os.time(),SaveCount=0,Recovered=recovered==true}
+end
+
+local function recover(player,key)
+ -- Só usa o backup quando o registro principal está ausente/corrompido.
+ -- Se a leitura do principal falhar por instabilidade, não sobrescrevemos
+ -- progresso bom com uma cópia antiga.
+ local okMain,current=pcall(function() return store:GetAsync(key) end)
+ if not okMain then return nil end
+ if type(current)=="table" and type(current.Data)=="table" then return nil end
+ local ok,data=pcall(function() return backupStore:GetAsync(key) end)
+ if not ok or type(data)~="table" then return nil end
+ local migrated=pcall(P.Migrate,data)
+ if not migrated then return nil end
+ local okWrite,record=pcall(function()
   return store:UpdateAsync(key,function(old)
-   if old and old.Lock and old.Lock.Id~=session and old.Lock.Until>os.time() then locked=true return nil end
-   local d=if old then old.Data else P.New()
-   if type(d)~="table" then return nil end
-   P.Migrate(d)
-   return {Data=d,Lock={Id=session,Until=os.time()+180}}, {player.UserId}
+   local now=os.time()
+   if not canTake(old,now) then return nil end
+   return {Data=data,Lock=lock(now)},{player.UserId}
   end)
  end)
- if not ok then return nil,"Não foi possível carregar seus dados. Tente entrar novamente." end
- if locked or not record then return nil,"Seu progresso está aberto em outro servidor. Aguarde alguns segundos.",locked end
- return {Data=record.Data,Key=key,Player=player,Saving=false,Released=false,LastSave=os.time()}
+ if not okWrite or not record then return nil end
+ return profileFrom(record,player,key,true)
 end
-function P.Load(player, arrivingFromAnotherPlace)
- local profile,message,locked=loadOnce(player)
- if not arrivingFromAnotherPlace then return profile,message end
 
- -- The old server releases the profile after Roblox removes the departing player.
- for _,delay in {.5,1,2,3,4,5} do
+local function loadOnce(player)
+ local key="User_"..player.UserId
+ -- Lê o registro antes de criar um perfil novo. Se ele estiver ausente ou
+ -- corrompido, o backup tem prioridade; se a leitura falhar por instabilidade,
+ -- não sobrescrevemos nada.
+ local okRead,current=pcall(function() return store:GetAsync(key) end)
+ if not okRead then
+  return nil,"Não foi possível carregar seus dados. Tente entrar novamente."
+ end
+ if type(current)~="table" or type(current.Data)~="table" then
+  local recovered=recover(player,key)
+  if recovered then return recovered end
+ end
+ local locked=false
+ local corrupt=false
+ local ok,record=pcall(function()
+  return store:UpdateAsync(key,function(old)
+   local now=os.time()
+   if not canTake(old,now) then locked=true return nil end
+   if old~=nil and (type(old)~="table" or type(old.Data)~="table") then
+    corrupt=true return nil
+   end
+   local d=if old then old.Data else P.New()
+   P.Migrate(d)
+   return {Data=d,Lock=lock(now)},{player.UserId}
+  end)
+ end)
+ if not ok then
+  local recovered=recover(player,key)
+  if recovered then return recovered end
+  return nil,"Não foi possível carregar seus dados. Tente entrar novamente."
+ end
+ if corrupt then
+  local recovered=recover(player,key)
+  if recovered then return recovered end
+  return nil,"Seu progresso está corrompido e não há backup válido. Contate o suporte."
+ end
+ if locked or not record then return nil,"Seu progresso está aberto em outro servidor. Aguarde alguns segundos.",locked end
+ return profileFrom(record,player,key,false)
+end
+
+function P.Load(player,arrivingFromAnotherPlace)
+ local profile,message,locked=loadOnce(player)
+ -- Ao chegar de outro lugar, o servidor antigo pode estar terminando de salvar.
+ -- Também damos uma janela curta para quem caiu e voltou rápido.
+ local delays=if arrivingFromAnotherPlace then {.5,1,2,3,4,5} else {.5,1,2}
+ for _,delay in delays do
   if profile or not locked or not player.Parent then break end
   task.wait(delay)
   profile,message,locked=loadOnce(player)
  end
  return profile,message
 end
+
 function P.Save(profile,release)
  if profile.Released then return release==true end
  local deadline=os.clock()+20
  while profile.Saving and os.clock()<deadline do task.wait(.1) end
  if profile.Released then return release==true end
- if profile.Saving then return false end
+ if profile.Saving then
+  warn(("ProfileStore: save já em andamento para %s"):format(profile.Key))
+  return false
+ end
  profile.Saving=true
  local data=P.Copy(profile.Data)
  local success=false
+ local lastError="sem resposta"
  for attempt=1,3 do
   local ok,result=pcall(function()
    return store:UpdateAsync(profile.Key,function(old)
     if not old or not old.Lock or old.Lock.Id~=session then return nil end
-    return {Data=data,Lock=if release then nil else {Id=session,Until=os.time()+180}}, {profile.Player.UserId}
+    return {Data=data,Lock=if release then nil else lock(os.time())},{profile.Player.UserId}
    end)
   end)
   if ok and result then success=true break end
+  if not ok then lastError=tostring(result) end
   task.wait(attempt)
  end
  profile.Saving=false
- if success then profile.LastSave=os.time() if release then profile.Released=true end end
- return success
+ if not success then
+  warn(("ProfileStore: falha ao salvar %s: %s"):format(profile.Key,lastError))
+  return false
+ end
+ profile.LastSave=os.time()
+ profile.SaveCount=(profile.SaveCount or 0)+1
+ if release then profile.Released=true end
+ local writeBackup=function()
+  local okBackup,err=pcall(function() backupStore:SetAsync(profile.Key,data) end)
+  if not okBackup then warn(("ProfileStore: falha ao gravar backup de %s: %s"):format(profile.Key,tostring(err))) end
+ end
+ if release then
+  writeBackup()
+ elseif profile.SaveCount%5==0 then
+  task.spawn(writeBackup)
+ end
+ return true
 end
 return P
 
@@ -2750,6 +2859,174 @@ return Travel
 ]====]
 end
 do
+local s=ensure("ServerScriptService.MuseumStore","ModuleScript")
+s.Source=[====[
+-- Museu persistente: guarda o melhor tempo de cada jogador e mostra os
+-- quatro melhores no museu do lobby. O museu da oficina continua mostrando
+-- o diamante do run atual; este módulo cuida do legado entre servidores.
+local DataStoreService=game:GetService("DataStoreService")
+local RunService=game:GetService("RunService")
+local Players=game:GetService("Players")
+local ReplicatedStorage=game:GetService("ReplicatedStorage")
+
+local M={}
+local G=ReplicatedStorage:WaitForChild("DiamondGame")
+local Art=require(G:WaitForChild("ArtLibrary"))
+local Generator=G:WaitForChild("DiamondGenerator")
+local suffix=if RunService:IsStudio() then "_Studio" else ""
+local store=DataStoreService:GetDataStore("DiamondMuseum_v1"..suffix)
+local topStore=DataStoreService:GetOrderedDataStore("DiamondMuseumTop_v1"..suffix)
+local started=false
+local refreshing=false
+
+local function scoreFor(run)
+ local elapsed=math.max(1,math.floor(tonumber(run.Elapsed) or 0))
+ return elapsed,math.max(1,1000000-elapsed)
+end
+
+function M.Save(userId,displayName,run,data)
+ if type(userId)~="number" or type(run)~="table" then return false end
+ local key="User_"..userId
+ local elapsed,score=scoreFor(run)
+ local record={
+  UserId=userId,
+  Name=string.sub(tostring(displayName or "Anônimo"),1,24),
+  Elapsed=elapsed,
+  Score=score,
+  At=os.time(),
+  Chapter=tonumber(run.Chapter) or 1,
+  Gems=tonumber(data and data.Gems) or 0,
+  Completed=tonumber(data and data.Completed) or 0,
+ }
+ local ok,saved=pcall(function()
+  return store:UpdateAsync(key,function(old)
+   if type(old)=="table" and (tonumber(old.Score) or 0)>=score then return old end
+   return record
+  end)
+ end)
+ if not ok then
+  warn(("MuseumStore: falha ao salvar User_%d: %s"):format(userId,tostring(saved)))
+  return false
+ end
+ if type(saved)=="table" then
+  local okTop,errTop=pcall(function() topStore:SetAsync(key,tonumber(saved.Score) or score) end)
+  if not okTop then
+   warn(("MuseumStore: falha ao atualizar o ranking de User_%d: %s"):format(userId,tostring(errTop)))
+  end
+ end
+ return true
+end
+
+local function setPlaque(plaque,text)
+ local sign=plaque and plaque:FindFirstChild("Sign")
+ local label=sign and sign:FindFirstChild("Text")
+ if label and label:IsA("TextLabel") then label.Text=text end
+end
+
+local function makeExhibit(museum,name,position)
+ local gem=Art.Exhibit(museum,name,position)
+ if gem then return gem end
+ local ok,model=pcall(function()
+  local m=Instance.new("ProceduralModel")
+  m.Name=name
+  m.Generator=Generator
+  m.Size=Vector3.new(9,7,9)
+  m:SetAttribute("Radius",2.2)
+  m.Parent=museum
+  m:PivotTo(CFrame.new(position))
+  return m
+ end)
+ if not ok then return nil end
+ task.spawn(function()
+  local okGeneration=pcall(function() model:WaitForGenerationAsync() end)
+  if not okGeneration or not model.Parent then return end
+  for _,v in model:GetDescendants() do
+   if v:GetAttribute("Dirt") then
+    v:Destroy()
+   elseif v:GetAttribute("CoreGlow") then
+    v.Transparency=.52
+    local light=v:FindFirstChild("AuraLight")
+    local sparkle=v:FindFirstChild("AuraSparkle")
+    if light then light.Brightness=1.2 end
+    if sparkle then sparkle.Rate=10 end
+   end
+   if v.Name=="CrystalFacet" then
+    v.Material=Enum.Material.SmoothPlastic
+    v.Transparency=.04
+    v.Reflectance=.24
+   end
+  end
+ end)
+ return model
+end
+
+function M.LoadTop(count)
+ local ok,pages=pcall(function() return topStore:GetSortedAsync(false,count) end)
+ if not ok or not pages then return {} end
+ local okPage,entries=pcall(function() return pages:GetCurrentPage() end)
+ if not okPage or type(entries)~="table" then return {} end
+ local list={}
+ for _,entry in entries do
+  if type(entry)=="table" and entry.key then
+   local okRecord,record=pcall(function() return store:GetAsync(entry.key) end)
+   if okRecord and type(record)=="table" then table.insert(list,record) end
+  end
+ end
+ return list
+end
+
+local function refresh()
+ if refreshing then return end
+ refreshing=true
+ local ok,err=pcall(function()
+  local world=workspace:FindFirstChild("DiamondWorld")
+  local museum=world and world:FindFirstChild("Museum")
+  if not museum then return end
+  local top=M.LoadTop(4)
+  if #top==0 then return end
+  for i=1,4 do
+   local old=museum:FindFirstChild("Collection"..i)
+   if old then old:Destroy() end
+   local plaque=museum:FindFirstChild("Plaque"..i)
+   local pedestal=museum:FindFirstChild("Pedestal"..i)
+   local record=top[i]
+   if record and pedestal then
+    local position=pedestal.Position+Vector3.new(0,3.70,0)
+    makeExhibit(museum,"Collection"..i,position)
+    setPlaque(plaque,("💎 %s\n%s · %ds"):format(
+     string.sub(tostring(record.Name or "Anônimo"),1,18),
+     os.date("%d/%m/%Y",tonumber(record.At) or os.time()),
+     tonumber(record.Elapsed) or 0))
+   else
+    setPlaque(plaque,"💎 AGUARDANDO DIAMANTE")
+   end
+  end
+ end)
+ refreshing=false
+ if not ok then warn("MuseumStore: falha ao atualizar o museu: "..tostring(err)) end
+end
+
+function M.Refresh() refresh() end
+
+function M.Start()
+ if started then return end
+ started=true
+ task.spawn(function()
+  task.wait(3)
+  refresh()
+  while true do
+   task.wait(300)
+   refresh()
+  end
+ end)
+ Players.PlayerAdded:Connect(function() task.delay(3,refresh) end)
+end
+
+return M
+
+]====]
+end
+do
 local s=ensure("ServerScriptService.DiamondService","ModuleScript")
 s.Source=[====[
 local S={Profiles={},Runtime={},Runs={},Queues={},Closing={},Arrivals={}}
@@ -2758,6 +3035,7 @@ local G=RS:WaitForChild("DiamondGame") local C=require(G.Config) local W=require
 local Art=require(G.ArtLibrary)
 local P=require(script.Parent.ProfileStore) local Action,State,Effect=G.Action,G.State,G.Effect local rng=Random.new()
 local Travel=require(script.Parent.PlaceTravel)
+local MuseumStore=require(script.Parent.MuseumStore)
 local introSerial=0
 local Atrium=require(G:WaitForChild("Atrium"))
 local Market=require(G:WaitForChild("MarketCatalog"))
@@ -2769,7 +3047,12 @@ local function near(p,part,dist)
 end
 local function defaultRun(chapter) return {Chapter=chapter or 1,Progress=0,Phase=1,Machines={},Areas={['1']=true},Rate=0,Speed=0,Built=false,Delivered=false,Elapsed=0,ManualCleans=0} end
 local function runData(r)
- local d={} for _,k in {"Chapter","Progress","Phase","Machines","Areas","Rate","Speed","Built","Delivered","Elapsed","ManualCleans"} do local v=r[k] d[k]=if type(v)=="table" then P.Copy(v) else v end return d
+ local d={}
+ for _,k in {"Chapter","Progress","Phase","Machines","Areas","Rate","Speed","Built","Delivered","Elapsed","ManualCleans"} do
+  local v=r[k]
+  d[k]=if type(v)=="table" then P.Copy(v) else v
+ end
+ return d
 end
 function S.Preserve(p)
  local pr,rt=S.Profiles[p],S.Runtime[p] if pr and rt and rt.Run then pr.Data.Run=runData(rt.Run) end
@@ -3272,6 +3555,8 @@ function S.Deliver(p)
   local before=d.Gems
   d.Completed+=1 reward(member,d,{Gems=100,Name="Prêmio do Museu"})
   S.Preserve(member)
+  local museumUserId,museumName=member.UserId,member.DisplayName
+  task.spawn(function() MuseumStore.Save(museumUserId,museumName,r,d) end)
   if pedestal and workspace.StreamingEnabled then
    member:AddReplicationFocus(pedestal)
    task.delay(18,function()
@@ -3387,6 +3672,7 @@ function S.Join(p)
  if not pr then p:Kick(err) return end
  if not p.Parent then P.Save(pr,true) return end
  S.Profiles[p]=pr
+ S.Closing[p]=nil
  S.Runtime[p]={Mode=if ticket then "Arriving" else "Lobby",NextChapter=1,
   TravelMessage=if ticket then "👥 Preparando a partida…" else nil}
  local d=pr.Data if d.LastSeen and os.time()-d.LastSeen>43200 then d.Playtime=0 d.Claims={} end
@@ -3397,6 +3683,7 @@ function S.Join(p)
   ch:PivotTo(if rt.Run then rt.Run.Plot.Entry.CFrame*CFrame.new(0,3,0) else CFrame.new(W.LobbyPosition))
  end
  p.CharacterAdded:Connect(character) if p.Character then task.spawn(character,p.Character) end S.Push(p)
+ if pr.Recovered then notify(p,"♻️ Seu progresso foi recuperado de uma cópia de segurança.","info") end
  if ticket then acceptArrival(p,ticket) elseif studioWorkshop then S.EnterWorkshop({Host=p,Members={p},Chapter=1}) end
 end
 function S.Leave(p)
@@ -3404,7 +3691,23 @@ function S.Leave(p)
  local pr,rt=S.Profiles[p],S.Runtime[p] if pr then S.Closing[p]=pr pr.Data.LastSeen=os.time() end
  if rt and rt.Run then local r=rt.Run r.Members[p]=nil if not next(r.Members) then S.Runs[r.Plot:GetAttribute("Index")]=nil r.Plot:SetAttribute("Owner",0) end end
  S.Profiles[p]=nil S.Runtime[p]=nil
- if pr then if not P.Save(pr,true) then warn("Diamond profile save failed: "..p.UserId) end end S.Closing[p]=nil
+ if not pr then return end
+ if P.Save(pr,true) then
+  S.Closing[p]=nil
+  return
+ end
+ warn("Diamond profile save failed: "..p.UserId)
+ -- Mantém o perfil em S.Closing e tenta novamente. O BindToClose também
+ -- inclui esses perfis, então um shutdown não perde a última tentativa.
+ task.spawn(function()
+  for attempt=2,6 do
+   task.wait(attempt*2)
+   if S.Profiles[p] then S.Closing[p]=nil return end
+   if P.Save(pr,true) then S.Closing[p]=nil return end
+  end
+  -- Mantém o perfil em S.Closing para o BindToClose tentar uma última vez.
+  warn("Diamond profile save failed permanently: "..p.UserId)
+ end)
 end
 function S.Tick(dt)
  local now=workspace:GetServerTimeNow()
@@ -3471,6 +3774,7 @@ function S.Start()
  end
  Players.PlayerAdded:Connect(S.Join) Players.PlayerRemoving:Connect(S.Leave)
  for _,p in Players:GetPlayers() do task.spawn(S.Join,p) end
+ if not Travel.IsWorkshop then MuseumStore.Start() end
  Action.OnServerEvent:Connect(function(p,kind,id,hit) if kind=="clean" then S.Clean(p,id,hit) else S.Handle(p,kind,id) end end)
  game:GetService("ProximityPromptService").PromptTriggered:Connect(function(prompt,p)
   local rt=S.Runtime[p] if not rt or rt.Mode=="Travel" or rt.Mode=="Arriving" or not near(p,prompt.Parent,14) then return end
