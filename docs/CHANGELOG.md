@@ -31,6 +31,8 @@
   snapshot e o backup perderem campos. O backup agora só substitui o registro
   principal quando ele está ausente ou corrompido.
 - CI valida a sintaxe de todos os `.luau` com Luau 0.750 antes dos testes.
+- Teste de runtime do `ProfileStore` cobre `P.Copy`, migração, save, release,
+  recuperação de backup e retomada de lock obsoleto com DataStore simulado.
 
 ### Museu
 
