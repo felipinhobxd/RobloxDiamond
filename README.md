@@ -42,6 +42,6 @@ Foram verificados em execução o lobby, a limpeza com o mouse real, o início e
 
 Partidas com vários clientes simultâneos e o equilíbrio de uma sessão completa sem aceleração ainda exigem teste com jogadores. Salvar no Studio não torna a experiência pública; a publicação e o acesso público são configurações separadas.
 
-O P0 organiza o repositório, adiciona CI, endurece o save e persiste o museu, mas ainda depende de duas ações manuais: salvar os snapshots `.rbxlx` dos dois lugares e executar a matriz de `docs/P0_TEST_PLAN.md` no Studio. Nenhum teste de DataStore ou de múltiplos clientes foi executado automaticamente neste repositório.
+O P0 organiza o repositório, adiciona CI, endurece o save e persiste o museu, mas ainda depende de duas ações manuais: salvar os snapshots `.rbxlx` dos dois lugares e executar a matriz de `docs/P0_TEST_PLAN.md` no Studio. Os testes automáticos usam um DataStore simulado; nenhum teste de DataStore real ou de múltiplos clientes foi executado neste repositório.
 
 Música: “Hollywood Romance”, versão instrumental Minimal Mix, APM Music, asset 9045322793, obtido no Creator Store.
