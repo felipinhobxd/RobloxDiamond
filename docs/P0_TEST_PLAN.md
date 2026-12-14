@@ -38,9 +38,9 @@ não rodou o jogo e não acessou DataStore de produção.
 - [ ] Testar o caminho de backup: corromper ou apagar o registro principal
       (em ambiente de teste), manter `DiamondCleaner_Studio_v1_backup` e
       entrar. O jogador deve receber o aviso de recuperação.
-- [ ] Testar queda do servidor: parar o servidor no meio do run e reabrir em
-      menos de 180 s. O heartbeat deve permitir a retomada depois de ~150 s,
-      ou o lock deve expirar normalmente.
+- [ ] Testar queda do servidor: parar o servidor no meio do run e reabrir
+      após ~150 s. O heartbeat deve permitir a retomada; se abrir antes, o
+      carregamento pode aguardar ou recusar a entrada até o lock expirar.
 - [ ] Testar reentrada rápida: sair com o save de saída falhando e entrar de
       novo no mesmo servidor. O save pendente deve ser concluído antes do
       carregamento; o jogador não pode perder a última sessão.

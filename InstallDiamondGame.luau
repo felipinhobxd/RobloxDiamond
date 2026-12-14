@@ -3704,7 +3704,7 @@ function S.Leave(p)
  S.Profiles[p]=nil S.Runtime[p]=nil
  if not pr then return end
  if P.Save(pr,true) then
-  S.Closing[p.UserId]=nil
+  if S.Closing[p.UserId]==pr then S.Closing[p.UserId]=nil end
   return
  end
  warn("Diamond profile save failed: "..p.UserId)
@@ -3714,7 +3714,10 @@ function S.Leave(p)
   for attempt=2,6 do
    task.wait(attempt*2)
    if S.Closing[p.UserId]~=pr then return end
-   if P.Save(pr,true) then S.Closing[p.UserId]=nil return end
+   if P.Save(pr,true) then
+    if S.Closing[p.UserId]==pr then S.Closing[p.UserId]=nil end
+    return
+   end
   end
   -- Mantém o perfil em S.Closing para o BindToClose tentar uma última vez.
   warn("Diamond profile save failed permanently: "..p.UserId)
