@@ -68,6 +68,10 @@ O workflow `.github/workflows/ci.yml` roda em cada push para `main`:
 
 Ele não executa o jogo, não abre o Studio e não acessa DataStore.
 
+Para repetir localmente, rode `python -m unittest discover -s tests -v`. O
+teste de runtime do `ProfileStore` usa a variável `LUAU_EXE` para localizar o
+binário `luau`; no CI ela aponta para o Luau 0.750 baixado no passo anterior.
+
 ## DataStore no Studio
 
 Para testar save e museu no Studio, ative **Game Settings → Security → Enable

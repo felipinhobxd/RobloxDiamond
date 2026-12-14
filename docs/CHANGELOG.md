@@ -21,6 +21,9 @@
   release.
 - `DiamondService` mantém o perfil em `S.Closing` quando o save de saída falha
   e tenta novamente por até ~40 s; `BindToClose` continua cobrindo o shutdown.
+- `S.Closing` agora é indexado por `UserId`. Se o jogador reentrar rapidamente,
+  o save pendente é concluído antes de carregar o perfil de novo, evitando que
+  a entrada nova seja sobrescrita por uma cópia antiga.
 - Corrigido `runData`: o retorno estava dentro do `for`, então só o capítulo
   era preservado no save do run. Agora progresso, máquinas, salas, taxa,
   velocidade e tempo também são salvos.

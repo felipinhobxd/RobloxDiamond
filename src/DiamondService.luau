@@ -637,11 +637,22 @@ function S.Join(p)
   Travel.GoToLobby(p,function(player) player:Kick("Inicie a partida pelo lobby de Limpe um Diamante.") end)
   return
  end
+ -- Se o save de saída anterior falhou, ele é concluído antes de carregar o
+ -- perfil de novo. A chave é o UserId, não o objeto Player, para sobreviver
+ -- a uma saída e entrada rápida no mesmo servidor.
+ local pending=S.Closing[p.UserId]
+ if pending then
+  if not P.Save(pending,true) then
+   p:Kick("Não foi possível concluir o salvamento anterior. Tente entrar novamente em instantes.")
+   return
+  end
+  S.Closing[p.UserId]=nil
+ end
  local pr,err=P.Load(p,ticket~=nil or Travel.IsReturn(p))
  if not pr then p:Kick(err) return end
  if not p.Parent then P.Save(pr,true) return end
  S.Profiles[p]=pr
- S.Closing[p]=nil
+ S.Closing[p.UserId]=nil
  S.Runtime[p]={Mode=if ticket then "Arriving" else "Lobby",NextChapter=1,
   TravelMessage=if ticket then "👥 Preparando a partida…" else nil}
  local d=pr.Data if d.LastSeen and os.time()-d.LastSeen>43200 then d.Playtime=0 d.Claims={} end
@@ -657,12 +668,12 @@ function S.Join(p)
 end
 function S.Leave(p)
  S.Preserve(p) S.CancelQueue(p)
- local pr,rt=S.Profiles[p],S.Runtime[p] if pr then S.Closing[p]=pr pr.Data.LastSeen=os.time() end
+ local pr,rt=S.Profiles[p],S.Runtime[p] if pr then S.Closing[p.UserId]=pr pr.Data.LastSeen=os.time() end
  if rt and rt.Run then local r=rt.Run r.Members[p]=nil if not next(r.Members) then S.Runs[r.Plot:GetAttribute("Index")]=nil r.Plot:SetAttribute("Owner",0) end end
  S.Profiles[p]=nil S.Runtime[p]=nil
  if not pr then return end
  if P.Save(pr,true) then
-  S.Closing[p]=nil
+  S.Closing[p.UserId]=nil
   return
  end
  warn("Diamond profile save failed: "..p.UserId)
@@ -671,8 +682,8 @@ function S.Leave(p)
  task.spawn(function()
   for attempt=2,6 do
    task.wait(attempt*2)
-   if S.Profiles[p] then S.Closing[p]=nil return end
-   if P.Save(pr,true) then S.Closing[p]=nil return end
+   if S.Closing[p.UserId]~=pr then return end
+   if P.Save(pr,true) then S.Closing[p.UserId]=nil return end
   end
   -- Mantém o perfil em S.Closing para o BindToClose tentar uma última vez.
   warn("Diamond profile save failed permanently: "..p.UserId)

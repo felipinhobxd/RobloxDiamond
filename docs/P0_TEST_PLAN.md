@@ -39,8 +39,11 @@ não rodou o jogo e não acessou DataStore de produção.
       (em ambiente de teste), manter `DiamondCleaner_Studio_v1_backup` e
       entrar. O jogador deve receber o aviso de recuperação.
 - [ ] Testar queda do servidor: parar o servidor no meio do run e reabrir em
-      menos de 180 s. O heartbeat deve permitir a retomada depois de ~100 s,
+      menos de 180 s. O heartbeat deve permitir a retomada depois de ~150 s,
       ou o lock deve expirar normalmente.
+- [ ] Testar reentrada rápida: sair com o save de saída falhando e entrar de
+      novo no mesmo servidor. O save pendente deve ser concluído antes do
+      carregamento; o jogador não pode perder a última sessão.
 
 ## 4. Museu persistente
 
